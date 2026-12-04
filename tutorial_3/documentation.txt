@@ -1,0 +1,44 @@
+Tutorial 3 (Week 5) - Student Information System
+=================================================
+
+2.1 Why are the variables declared as private?
+
+The variables (studentID, name, cgpa and programme) are private so that
+no other class can access or change them directly. This is called
+encapsulation. A student's details like their CGPA are sensitive
+information, so we don't want any part of the program to be able to
+just write something like s1.cgpa = 4.0 and change it. Keeping them
+private means the data is protected inside the Student class, and the
+only way to reach it is through the methods that the class allows.
+
+
+2.2 What happens if the variables are declared public?
+
+If the variables were public, any class could read and change them
+directly without any control. For example, another class could set
+s1.cgpa = 10.0 or s1.studentID = "" and Java would allow it, even though
+those values make no sense. There would be no way to check the data
+before it is stored, so the information could easily become wrong or be
+changed by mistake. It also makes the program harder to maintain,
+because if we ever want to change how a variable works, we would have
+to fix every place in the code that uses it directly.
+
+
+2.3 Why do we use getters and setters?
+
+Getters and setters give a controlled way to access the private
+variables. A getter (like getName()) lets other classes read a value,
+and a setter (like setCGPA()) lets them change it, but only through a
+method that the class itself defines. This means we can add checks
+inside the setter later, for example making sure the CGPA is between
+0.00 and 4.00 before saving it. We can also choose to only provide a
+getter for something that should be read-only. So getters and setters
+keep the data safe while still letting the rest of the program use it.
+
+
+3. Additional variable
+
+I added a new private variable called "programme" to the Student class,
+along with its own setter (setProgramme) and getter (getProgramme).
+In Main.java the programme is set to "BIT" and printed together with
+the other details.
